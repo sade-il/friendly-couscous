@@ -131,6 +131,7 @@ test.describe("RTL error summary order + ARIA landmark accessibility", () => {
     await page.locator("#files").setInputFiles([PDF_FIXTURE, TXT_FIXTURE]);
     await submitForm(page);
     await expect(summary(page)).toBeVisible();
+    await summary(page).locator("ul > li button").first().hover();
 
     const results = await new AxeBuilder({ page })
       .include("#contact")
