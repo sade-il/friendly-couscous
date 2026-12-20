@@ -70,6 +70,7 @@ test.describe("Select keyboard escape — no trap inside listbox", () => {
     await openSelect(page);
     await page.keyboard.press("Escape");
 
+    await expect(trigger(page)).toBeFocused({ timeout: 2000 });
     const insideListbox = await page.evaluate(() =>
       !!(document.activeElement as HTMLElement | null)?.closest('[role="listbox"]')
     );
